@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了太陽能熱水器｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --paper:#EDF0F1; --ink:#0E1A1F; --acc:#0C6B68; --dim:#4E6167;
+    --panel:#F7F9F9; --stamp:#B23A2E;
+  }
+  html,body{ background:var(--paper); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
+
+  .reveal .slides > section.pg{
+    display:flex !important; flex-direction:column;
+    height:900px !important; box-sizing:border-box;
+    padding:52px 104px 40px; text-align:left; background:var(--paper);
+  }
+  .hd{ display:flex; justify-content:space-between; align-items:baseline;
+       border-bottom:2px solid var(--ink); padding-bottom:14px; flex:0 0 auto; }
+  .tag{ font-size:32px; letter-spacing:.12em; color:var(--acc); font-weight:700; }
+  .pno{ font-size:30px; color:var(--dim); letter-spacing:.08em; }
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; border-top:2px solid var(--ink); padding-top:12px; display:flex;
+       justify-content:space-between; font-size:30px; color:var(--dim); }
+
+  h1.t{ font-size:58px; line-height:1.2; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .lbl{ font-size:32px; font-weight:700; color:var(--acc); letter-spacing:.05em; margin:0; }
+  .note{ font-size:32px; color:var(--dim); line-height:1.5; margin:0; }
+  .mark{ color:var(--acc); font-weight:800; }
+
+  .who{ font-size:48px; line-height:1.45; color:var(--dim); margin:0; font-weight:500; }
+  .hero{ font-size:132px; line-height:1.05; font-weight:800; letter-spacing:-.03em; margin:0; }
+  .why{ font-size:44px; line-height:1.55; margin:0; }
+  .hl{ background:linear-gradient(transparent 60%, rgba(12,107,104,.24) 60%); font-weight:700; }
+
+  .art{ width:240px; color:var(--ink); flex:0 0 auto; }
+  .art svg{ width:100%; height:auto; display:block; }
+  .steam{ animation:steam 3.4s ease-in-out infinite; }
+  @keyframes steam{ 0%,100%{opacity:.2; transform:translateY(5px);} 50%{opacity:.85; transform:translateY(-5px);} }
+
+  .row{ display:flex; gap:64px; align-items:center; }
+  .quote{ font-size:64px; line-height:1.4; font-weight:700; letter-spacing:-.01em; margin:0; }
+  .quote.sm{ font-size:46px; line-height:1.5; font-weight:600; }
+
+  .board{ display:grid; gap:20px; }
+  .board.row4{ grid-template-columns:repeat(4,1fr); }
+  .board.col2{ grid-template-columns:repeat(2,1fr); }
+  .panel{
+    position:relative; background:var(--panel); border:2px solid var(--ink);
+    border-radius:4px; padding:16px 10px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px; box-sizing:border-box;
+  }
+  .panel .pn{ position:absolute; top:8px; left:12px; font-size:30px; color:var(--acc); font-weight:800; }
+  .panel svg{ width:76px; height:76px; color:var(--ink); }
+  .panel .pl{ font-size:30px; line-height:1.3; margin:0; text-align:center; color:var(--ink); }
+
+  .board.mini{ gap:16px; }
+  .board.mini .panel{ padding:6px; gap:0; min-height:96px; }
+  .board.mini .panel svg{ width:44px; height:44px; }
+  .board.mini .panel .pl{ display:none; }
+  .board.mini .panel .pn{ font-size:30px; top:4px; left:10px; }
+
+  .dim .panel{ opacity:.3; transition:opacity .4s ease; }
+  .dim .panel.lit{ opacity:1; background:#fff; }
+
+  .stamp{
+    position:absolute; right:8px; top:8px; transform:rotate(-8deg);   /* 2026-11-23 移到右上角，不蓋住圖示 */
+    border:4px solid var(--stamp); color:var(--stamp); background:rgba(237,240,241,.95);
+    font-size:36px; font-weight:900; letter-spacing:.1em; padding:0 10px 2px; line-height:1.25;
+    white-space:nowrap;
+  }
+
+  .roles{ display:flex; flex-direction:column; gap:20px; }
+  .role{ display:grid; grid-template-columns:140px 1fr; gap:24px; align-items:start; }
+  .role .rn{ font-size:34px; font-weight:800; color:var(--acc); letter-spacing:.06em; }
+  .role .rt{ font-size:34px; line-height:1.4; margin:0; font-weight:600; }
+  .role .re{ font-size:30px; line-height:1.4; margin:4px 0 0; color:var(--dim); }
+
+  .cluster{ display:grid; grid-template-columns:auto auto auto; justify-content:start; gap:22px; align-items:center; }
+  .cluster .q1,.cluster .q2,.cluster .q3{
+    position:static; font-size:32px; font-weight:700; line-height:1.4;
+    border:2px solid var(--ink); background:var(--panel); padding:14px 18px;
+    display:flex; align-items:center;
+  }
+  .down{ text-align:center; font-size:40px; color:var(--acc); line-height:1; margin:18px 0 22px; }
+  .q1,.q2,.q3{
+    position:absolute; font-size:34px; font-weight:700; line-height:1.35;
+    border:2px solid var(--ink); background:var(--panel); padding:12px 20px;
+    transition:transform .8s cubic-bezier(.6,.05,.2,1), opacity .7s ease;
+  }
+  .q1{ left:0; top:0; }
+  .q2{ right:0; top:56px; }
+  .q3{ left:40%; bottom:0; }
+
+  .insight{ font-size:58px; line-height:1.35; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .hmw{ font-size:38px; line-height:1.55; margin:0; }
+  .hmw .u{ border-bottom:3px solid var(--acc); }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:52px; }
+  .k{ font-size:30px; font-weight:700; color:var(--acc); letter-spacing:.05em; margin:0 0 6px; }
+  .v{ font-size:34px; line-height:1.5; margin:0; }
+  .next{ border-top:2px solid var(--ink); padding-top:14px; }
+
+  /* 第一頁：沿用風格 2 的字型、色彩、版面與裝飾線。 */
+  .tag, .pno, .ft { font-size:36px; }
+  .cover .art { width:360px; }
+  .cover .art img { display:block; width:100%; height:auto; margin:0; }
+  .cover .identity { flex:1; min-width:0; }
+  .cover .mission { font-size:38px; line-height:1.4; color:var(--acc); margin:18px 0 0; font-weight:700; }
+  .cover .hero { margin-top:40px; }
+  .cover .why { margin-top:28px; }
+  .round-one .lbl { font-size:36px; }
+  .round-one .belief { font-size:52px; line-height:1.45; margin-top:12px; }
+  .round-one .main-quote { font-size:72px; line-height:1.4; margin-top:16px; }
+  .round-one .divider { height:2px; background:var(--ink); opacity:.18; margin:44px 0; flex:0 0 auto; }
+  .round-two h1.t { font-size:72px; }
+  .round-two .board-heading { display:flex; justify-content:space-between; align-items:baseline; margin:18px 0 10px; }
+  .round-two .lbl, .round-two .source-link { font-size:36px; }
+  .round-two .source-link { color:var(--dim); text-underline-offset:6px; }
+  .round-two .panel { height:236px; padding:86px 10px 16px; }
+  .round-two .pn { font-size:36px; }
+  .round-two .pl { font-size:38px; line-height:1.15; }
+  .round-two .response { margin-top:24px; }
+  .round-two .quote { font-size:56px; line-height:1.4; margin-top:6px; }
+  .round-two .takeaway { font-size:40px; line-height:1.4; margin:22px 0 0; font-weight:700; }
+  .round-three .main { position:relative; }
+  .round-three .stage { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; }
+  .round-three .lbl { font-size:36px; }
+  .round-three .evidence-title { font-size:72px; line-height:1.2; margin:0 0 26px; font-weight:800; }
+  .round-three .evidence-row { display:grid; grid-template-columns:440px 1fr; gap:68px; align-items:center; }
+  .round-three figure { margin:0; text-align:center; }
+  .round-three figure img { display:block; margin:0 auto; object-fit:contain; }
+  .round-three .day-image { height:430px; width:auto; }
+  .round-three .device-image { width:650px; height:auto; }
+  .round-three figcaption { font-size:36px; line-height:1.3; margin-top:14px; color:var(--dim); }
+  .round-three figcaption a { color:var(--acc); text-underline-offset:6px; }
+  .round-three .scene-note { font-size:36px; line-height:1.4; margin:24px 0 0; color:var(--dim); }
+  .round-three .test-row { display:grid; grid-template-columns:500px 1fr; gap:52px; align-items:center; }
+  .round-three .board { gap:16px; margin-top:14px; }
+  .round-three .panel { min-height:190px; padding:48px 8px 18px; }
+  .round-three .pn { font-size:36px; }
+  .round-three .pl { font-size:36px; line-height:1.3; }
+  .reveal .round-three .panel.fragment { visibility:visible; opacity:.23; }
+  .reveal .round-three .panel.fragment.visible { opacity:1; }
+  .round-three .ai-line { font-size:42px; line-height:1.4; margin:8px 0 0; }
+  .round-three .first-reply { margin-top:28px; }
+  .round-three .first-reply .quote { font-size:72px; line-height:1.3; margin-top:8px; }
+  .round-three .comparison { border-top:2px solid var(--ink); padding-top:20px; margin:28px 0 0; font-size:42px; line-height:1.5; }
+  .synthesis .main { position:relative; }
+  .synthesis .lbl { font-size:36px; }
+  .synthesis .quote-cloud { position:absolute; inset:0; transition:opacity .6s ease, visibility .6s ease; }
+  .synthesis .evidence-card { position:absolute; border:2px solid var(--ink); background:var(--panel); padding:22px 26px; box-sizing:border-box; transition:opacity .5s ease, transform .6s ease; }
+  .synthesis .evidence-card .source { font-size:36px; color:var(--acc); font-weight:700; margin:0 0 10px; }
+  .synthesis .evidence-card .words { font-size:44px; line-height:1.35; margin:0; font-weight:600; }
+  .synthesis .q-small-an { width:610px; left:0; top:36px; --gather-x:300px; --gather-y:200px; }
+  .synthesis .q-student { width:670px; right:0; top:198px; --gather-x:-300px; --gather-y:38px; }
+  .synthesis .q-family { width:960px; left:100px; bottom:34px; --gather-x:120px; --gather-y:-186px; }
+  .synthesis .quote-cloud.visible .evidence-card { transform:translate(var(--gather-x),var(--gather-y)) scale(.84); }
+  .synthesis .synthesis-result { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; transition-delay:.25s; }
+  .synthesis .insight { font-size:72px; line-height:1.25; margin-top:12px; }
+  .synthesis .question { margin-top:36px; }
+  .synthesis .hmw { font-size:44px; line-height:1.45; margin-top:12px; }
+  @media (prefers-reduced-motion:reduce) {
+    .synthesis .quote-cloud, .synthesis .evidence-card, .synthesis .synthesis-result { transition-duration:0s; transition-delay:0s; }
+  }
+  .revision-flow .main { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; gap:20px; padding:14px 0; box-sizing:border-box; }
+  .reflection h1.t { font-size:72px; margin:0 0 20px; }
+  .reflection .roles { gap:18px; }
+  .reflection .role { grid-template-columns:140px 1fr; gap:24px; }
+  .reflection .rn { font-size:38px; line-height:1.3; }
+  .reflection .rt { font-size:40px; line-height:1.3; }
+  .reflection .re { font-size:36px; line-height:1.3; margin:6px 0 0; }
+  .revision-storyboard .note { font-size:36px; line-height:1; margin:0 0 8px; }
+  .revision-storyboard .board { gap:20px; }
+  .revision-storyboard .panel { height:156px; padding:48px 8px 14px; }
+  .revision-storyboard .pn { font-size:36px; }
+  .revision-storyboard .pl { display:block; font-size:36px; line-height:1.15; }
+  .revision h1.t { font-size:72px; margin:0 0 18px; }
+  .revision .lbl { font-size:36px; }
+  .revision .decision-grid { display:grid; grid-template-columns:1fr 1fr; gap:52px; }
+  .revision .decision-text { font-size:36px; line-height:1.3; margin:8px 0 0; }
+  .revision .reason-quote { font-size:44px; line-height:1.25; margin:8px 0 0; font-weight:700; }
+  .revision .next-step { margin-top:16px; }
+  .revision .step-text { font-size:40px; line-height:1.3; margin:8px 0 0; font-weight:600; }
+  .revision .panel.changed { border-color:var(--acc); background:#DAECE9; }
+  .revision .panel.changed .pl { font-weight:800; color:var(--acc); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+  <section class="pg cover" aria-label="第 1 頁 起點">
+    <div class="hd">
+      <div class="tag">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+    <div class="main">
+      <div class="row">
+        <div class="art fragment" data-fragment-index="0">
+          <img src="圖/第1頁-熱水器控制器與連線模組.png" alt="W9 研究員手冊中的太陽能熱水器控制器與連線模組圖片">
+        </div>
+        <div class="identity fragment" data-fragment-index="1">
+          <p class="who">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+          <p class="mission">我的任務：讓家裡所有人第一次用到 AI</p>
+        </div>
+      </div>
+      <h1 class="hero fragment" data-fragment-index="0">我選了<span class="mark">太陽能熱水器</span></h1>
+      <p class="why fragment" data-fragment-index="2">我家剛換上可看水溫、設定加熱的物聯網設備，<br>我想讓 AI 接手設定，<span class="hl">家人不用每次自己操作</span>。</p>
+    </div>
+    <div class="ft"><span>林諺駿　I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      <p>我是地表最強那間 AI 公司前瞻應用中心的主管，任務是讓家裡所有人第一次用到 AI。我選太陽能熱水器，因為家裡剛換上物聯網設備，已經能用手機看水溫、設定加熱。我想讓 AI 接手這些設定，家人不用每次自己操作。</p>
+      <p>內容出處：W7 課堂主管報告第一、二、四、五段。https://docs.google.com/document/d/1ehM5X1U6Qi4Oe6YFo86lF2hOdSExqo67kGOgJ7Qd9z4</p>
+      <p>圖片出處：W9 研究員手冊「照片」。這張圖呈現控制器與連線模組，並非整台熱水器或現場擺放照片。https://docs.google.com/document/d/12Tx9Re65A_kU--srQMkp_aidK8xXzLMLlHVfSHbEIiw</p>
+    </aside>
+  </section>
+  <section class="pg round-one" aria-label="第 2 頁 去問 第一輪">
+    <div class="hd">
+      <div class="tag">02　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我原本以為</p>
+        <p class="quote sm belief">大家洗澡時段不同，只能長時段加熱，<br>很浪費電。</p>
+      </div>
+      <div class="divider"></div>
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote main-quote">「溫度顯示才三十幾度，<br>那天明明白天太陽很大說」</p>
+      </div>
+    </div>
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 第一輪</span></div>
+    <aside class="notes">
+      <p>我原本以為，家人的洗澡時間不同，只能長時段維持加熱，問題是浪費電。第一輪我問 AI 扮的小安，她說：「溫度顯示才三十幾度，那天明明白天太陽很大說」。</p>
+      <p>原先判斷出處：W7 課堂主管報告第五段。https://docs.google.com/document/d/1ehM5X1U6Qi4Oe6YFo86lF2hOdSExqo67kGOgJ7Qd9z4</p>
+      <p>小安原話出處：W9 研究員手冊第 8 步四欄對照表「小安說的」欄。這句目前依 W9 手冊的轉引呈現，尚未取得第一輪設計開發報告核對。https://docs.google.com/document/d/12Tx9Re65A_kU--srQMkp_aidK8xXzLMLlHVfSHbEIiw</p>
+      <p>本次核對：使用者對「原本想法有何改變」回覆 n，暫依語境記為沒有改變，因此保留原先想法，不加刪除線。</p>
+    </aside>
+  </section>
+  <section class="pg round-two" aria-label="第 3 頁 去問 給他用 第二輪">
+    <div class="hd">
+      <div class="tag">03　去問、給他用（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+    <div class="main">
+      <h1 class="t">一位同學推翻了我什麼</h1>
+      <div class="board-heading fragment" data-fragment-index="0">
+        <p class="lbl">我帶去的分鏡（依原圖重排）</p>
+        <a class="source-link" href="圖/第3頁-W8四格分鏡-依描述代畫.png" target="_blank" rel="noopener" title="研究員依文字對話描述代畫的原始分鏡與標註">查看原圖 ↗</a>
+      </div>
+      <div class="board row4 fragment" data-fragment-index="0">
+        <div class="panel">
+          <span class="pn">1</span>
+          <p class="pl">水不夠熱，<br>先加熱還是<br>查看設備？</p>
+          <span class="stamp fragment" data-fragment-index="2">推翻</span>
+        </div>
+        <div class="panel">
+          <span class="pn">2</span>
+          <p class="pl">集熱板照片<br>疑似髒污，<br>水溫偏低</p>
+          <span class="stamp fragment" data-fragment-index="2">推翻</span>
+        </div>
+        <div class="panel">
+          <span class="pn">3</span>
+          <p class="pl">建議查看集熱板<br>手動加熱／<br>稍後處理</p>
+        </div>
+        <div class="panel">
+          <span class="pn">4</span>
+          <p class="pl">我先加熱，<br>之後再查看<br>集熱板</p>
+        </div>
+      </div>
+      <div class="response fragment" data-fragment-index="1">
+        <p class="lbl">同學說</p>
+        <p class="quote">「不會往加熱設備出問題的地方想」</p>
+      </div>
+      <p class="takeaway fragment" data-fragment-index="2">我被推翻的想法：<span class="mark">水不熱，先查設備。</span></p>
+    </div>
+    <div class="ft"><span>去問、給他用　一位使用電熱水器的同學</span><span>W8</span></div>
+    <aside class="notes">
+      <p>我帶去的四格分鏡，把水不熱連到集熱板髒污。同學說：「不會往加熱設備出問題的地方想」。他先想到的是水放太久涼了，或被前一個人用掉。因此我在第 1、2 格標示推翻：被推翻的是我先往設備問題找原因的判斷。他認為第 3、4 格讓使用者選下一步，這一點可以保留。</p>
+      <p>原話出處：W8 研究員手冊第 4 步第一句話的末句，以及第 7、8 步。第 4 步完整原話：「如果原先有加熱，但是熱水不夠熱的話我可能第一個懷疑的是，有可能離加熱時間過很久了熱水涼了，或是熱水已經被前一個使用者使用掉了，不會往加熱設備出問題的地方想」。</p>
+      <p>第 1、2 格不喜歡、第 3、4 格喜歡，依第 4 步第三題與第 7 步決定；第 3、4 格保留的是讓使用者選擇，不表示集熱板診斷方向仍成立。同學使用電熱水器，沒有集熱板。</p>
+      <p>本輪採文字對話，沒有錄音。原始分鏡及標註由研究員依描述代畫，並非受訪同學的親筆圖或現場行為紀錄。畫面為方便閱讀依原圖精簡重排；原圖保留於「查看原圖」連結。</p>
+      <p>來源：W8 研究員手冊。https://docs.google.com/document/d/1sVsrQwYsBtwgnY4-ogk-8C9wRGZx91WZgt3Y4tUbSuU</p>
+    </aside>
+  </section>
+  <section class="pg round-three" aria-label="第 4 頁 給他用 第三輪">
+    <div class="hd">
+      <div class="tag">04　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+    <div class="main">
+      <div class="stage evidence-stage fragment fade-out" data-fragment-index="0">
+        <h1 class="evidence-title">我用文字對話，測試家人的回應</h1>
+        <div class="evidence-row">
+          <figure>
+            <a href="圖/第4頁-W9一天與分鏡-依描述代畫.png" target="_blank" rel="noopener" aria-label="開啟一天與分鏡原圖">
+              <img class="day-image" src="圖/第4頁-W9一天與分鏡-依描述代畫.png" alt="W9 一天時間線與四格分鏡，由研究員依家人文字描述代畫，點開可看完整原圖">
+            </a>
+            <figcaption>一天與分鏡<br>研究員依描述代畫</figcaption>
+          </figure>
+          <figure>
+            <img class="device-image" src="圖/第1頁-熱水器控制器與連線模組.png" alt="W9 文件所附的熱水器控制器與連線模組圖片">
+            <figcaption>熱水器控制器與連線模組</figcaption>
+            <p class="scene-note">家人曾在早上跑完後才加熱，<br>等了約 15 分鐘才能洗澡。</p>
+          </figure>
+        </div>
+      </div>
+      <div class="stage test-stage fragment" data-fragment-index="0">
+        <div class="test-row">
+          <div>
+            <p class="lbl">我改過的四格分鏡</p>
+            <div class="board col2">
+              <div class="panel fragment" data-fragment-index="0">
+                <span class="pn">1</span>
+                <p class="pl">晚上要洗澡<br>水卻不夠熱</p>
+              </div>
+              <div class="panel fragment" data-fragment-index="1">
+                <span class="pn">2</span>
+                <p class="pl">查看加熱時間<br>與熱水用量</p>
+              </div>
+              <div class="panel fragment" data-fragment-index="2">
+                <span class="pn">3</span>
+                <p class="pl">說明原因<br>詢問是否加熱</p>
+              </div>
+              <div class="panel fragment" data-fragment-index="3">
+                <span class="pn">4</span>
+                <p class="pl">先加熱<br>再等 15 分鐘</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="fragment" data-fragment-index="2">
+              <p class="lbl">我替熱水器裡的 AI 說（節錄）</p>
+              <p class="ai-line">「熱水應該是被前面的人用掉了，<br>機器沒有壞喔。」</p>
+            </div>
+            <div class="first-reply fragment" data-fragment-index="2">
+              <p class="lbl">家人接著說的第一句</p>
+              <p class="quote">「那請你幫我把熱水<br>加熱回60度」</p>
+            </div>
+          </div>
+        </div>
+        <p class="comparison fragment" data-fragment-index="4">差最多的一列：<br><span class="hl">我發現家人更在意結果：洗澡前，熱水就準備好。</span></p>
+      </div>
+    </div>
+    <div class="ft"><span>給他用　我替 AI 開口（文字對話）</span><span>W9</span></div>
+    <aside class="notes">
+      <p>我用文字對話替熱水器裡的 AI 說話。家人曾在早上超慢跑完才加熱，等約 15 分鐘才洗澡。這是家人回述的經驗，不是我觀察到的現場動作。</p>
+      <p>本頁先顯示 W9 原圖：一天與四格分鏡由研究員依家人的描述代畫，並非家人親筆畫的紙。另一張是控制器與連線模組圖片，並非整台熱水器及現場擺放照片。原圖可點開檢視。</p>
+      <p>接著逐格呈現改過的四格分鏡，第 3 格同步呈現我替 AI 說的話與家人的第一句回應。畫面僅節錄 AI 第一段話的最後一句，未改字。分鏡與角色扮演有細節差異：分鏡第 3 格規劃詢問要不要加熱，但實際文字角色扮演中，我只說明原因，他就直接要求加熱，沒有等 AI 問。</p>
+      <p>我替 AI 說的完整第一段：「晚安，我看了一下：上次加熱是傍晚 6 點，已經過 3 小時了。今晚家裡已經有 2 個人洗過澡，熱水大概用掉七成，現在水溫 38 度。熱水應該是被前面的人用掉了，機器沒有壞喔。」家人第一句：「那請你幫我把熱水加熱回60度」。這裡的時間、人數、用量與溫度是角色扮演情境，並非已驗證的偵測能力或實際控制指令。</p>
+      <p>我接著說明需要約 15 分鐘，家人回：「我就會等15分鐘後去洗，但我其實希望他不用來問我，我在洗澡前就已經有熱水了」。演完之後的第一句才是「這個流程是可以的」，不能混成 AI 開口後的第一句。</p>
+      <p>差最多的一列依 W9 第 8 步：小安談集熱板髒污，同學先想到水放涼或被用掉，家人更進一步希望不用先問就準備好熱水。畫面結論對應本人本次核對時說的「結果導向吧 家人比較在意結果」。</p>
+      <p>來源：W9 研究員手冊第 3、4、8 步及所附圖片。https://docs.google.com/document/d/12Tx9Re65A_kU--srQMkp_aidK8xXzLMLlHVfSHbEIiw</p>
+    </aside>
+  </section>
+  <section class="pg synthesis" aria-label="第 5 頁 說清楚 想辦法">
+    <div class="hd">
+      <div class="tag">05　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+    <div class="main">
+      <div class="quote-cloud fragment fade-out" data-fragment-index="3">
+        <div class="evidence-card q-small-an fragment" data-fragment-index="0">
+          <p class="source">第一輪　AI 扮的小安</p>
+          <p class="words">「反正這種事最後<br>都是我在處理啦」</p>
+        </div>
+        <div class="evidence-card q-student fragment" data-fragment-index="1">
+          <p class="source">第二輪　同學</p>
+          <p class="words">「跑步時我不會使用手機<br> 所以不會在中途加熱」</p>
+        </div>
+        <div class="evidence-card q-family fragment" data-fragment-index="2">
+          <p class="source">第三輪　家人（節錄）</p>
+          <p class="words">「我其實希望他不用來問我，<br>我在洗澡前就已經有熱水了」</p>
+        </div>
+      </div>
+      <div class="synthesis-result fragment" data-fragment-index="3">
+        <div>
+          <p class="lbl">我的洞見</p>
+          <p class="insight">我發現，他能接受被問，<br>但更希望不用記、不用回答，<br><span class="mark">洗澡前熱水就夠熱。</span></p>
+        </div>
+        <div class="question fragment" data-fragment-index="4">
+          <p class="lbl">我們可以怎麼</p>
+          <p class="hmw">我們可以怎麼在他作息不固定、又容易忘的早上，<br>讓熱水在他要洗之前就夠熱，<span class="u">又不浪費電</span>？</p>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>說清楚、想辦法</span><span>我把三輪放在一起看</span></div>
+    <aside class="notes">
+      <p>我把三輪放在一起看：小安說這些事最後都是她處理，同學跑步時不使用手機，家人希望在洗澡前就有熱水。三句原話依序從三個位置出現，再向中間移動並淡出，收成我的洞見，最後出現設計問句。</p>
+      <p>我的洞見依 W9 第 6 步修正後的原文：「他可以接受被問（『這個流程是可以的』），但最理想的是洗澡前不用他記、也不用他回答，熱水就已經夠熱」。我保留能接受被問這個條件，沒有寫成他完全拒絕被問。畫面為第一人稱的精簡表述。</p>
+      <p>問句逐字沿用 W9 第 6 步本人選定的範圍：「我們可以怎麼在他作息不固定、又容易忘的早上，讓熱水在他要洗之前就夠熱，又不浪費電？」其中作息不固定與容易忘，分別對應 W9 第 3 步「因為不是每天早上我都會跑超慢跑，有時候起床的時間也不是固定的」及「起床你腦袋本來就不太清楚，有時候會容易忘記事情」。這一頁定義要解決的問題，尚未宣稱 AI 已能準確預測或節電。</p>
+      <p>第一輪原話「反正這種事最後都是我在處理啦」依 W9 第 8 步轉引，尚未取得 W7 設計開發報告核對。第三輪原話節錄 W9 第 4 步的回應，完整句為「我就會等15分鐘後去洗，但我其實希望他不用來問我，我在洗澡前就已經有熱水了」。洞見、問句與這兩句原話來源：https://docs.google.com/document/d/12Tx9Re65A_kU--srQMkp_aidK8xXzLMLlHVfSHbEIiw</p>
+      <p>第二輪原話「跑步時我不會使用手機 所以不會在中途加熱」依 W8 手冊第 3、6、8 步及相關決定。來源：https://docs.google.com/document/d/1sVsrQwYsBtwgnY4-ogk-8C9wRGZx91WZgt3Y4tUbSuU</p>
+    </aside>
+  </section>
+  <section class="pg reflection revision-flow" aria-label="第 6 頁 回頭看" data-auto-animate data-auto-animate-id="water-storyboard">
+    <div class="hd">
+      <div class="tag">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+    <div class="main">
+      <div class="reflection-content">
+        <h1 class="t">三輪下來，我會了什麼</h1>
+        <div class="roles">
+          <div class="role fragment" data-fragment-index="0">
+            <div class="rn">夢想家</div>
+            <div>
+              <p class="rt">我會從等待往下追，問出他真正的擔心。</p>
+              <p class="re">第三輪第 3 步，五層追問：「會不會洗一半沒有熱水」</p>
+            </div>
+          </div>
+          <div class="role fragment" data-fragment-index="1">
+            <div class="rn">設計師</div>
+            <div>
+              <p class="rt">我會照反應，決定 AI 該看什麼、什麼時候開口。</p>
+              <p class="re">第二輪第 7 步：「不會往加熱設備出問題的地方想」</p>
+            </div>
+          </div>
+          <div class="role fragment" data-fragment-index="2">
+            <div class="rn">工匠</div>
+            <div>
+              <p class="rt">我能把還不存在的 AI 做成別人讀得懂、能回應的樣子。</p>
+              <p class="re">第一輪：主管報告與文字原型（依 W9 回顧）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="revision-storyboard fragment" data-fragment-index="3" data-id="water-storyboard">
+        <p class="note">上一版四格分鏡</p>
+        <div class="board row4">
+          <div class="panel" data-id="water-panel-1">
+            <span class="pn" data-id="water-number-1">1</span>
+            <p class="pl" data-id="water-text-1">晚上要洗澡<br>水卻不夠熱</p>
+          </div>
+          <div class="panel" data-id="water-panel-2">
+            <span class="pn" data-id="water-number-2">2</span>
+            <p class="pl" data-id="water-text-2">查看加熱時間<br>與熱水用量</p>
+          </div>
+          <div class="panel" data-id="water-panel-3">
+            <span class="pn" data-id="water-number-3">3</span>
+            <p class="pl" data-id="water-text-3">說明原因<br>詢問是否加熱</p>
+          </div>
+          <div class="panel" data-id="water-panel-4">
+            <span class="pn" data-id="water-number-4">4</span>
+            <p class="pl" data-id="water-text-4">知道等待時間<br>先去做別的事</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>回頭看　我的三個角色</span><span>三輪，各一個證據</span></div>
+    <aside class="notes">
+      <p>三個角色的學習敘述皆依 W9 最後一頁「三輪回頭看」本人已填的回答精簡，不採用同頁「例：」的教師範例。夢想家、設計師、工匠依序出現，各自帶著不同一輪的證據，最後顯示上一版四格分鏡，銜接下一頁修改。</p>
+      <p>夢想家：我原文寫「我會順著一個人隨口說的『等很久會很不開心』往下追，問到他真正怕的是冬天洗到一半沒熱水」。證據是第三輪第 3 步的連續五層追問。畫面引文節錄家人原話：「熱水夠不夠熱我會不會洗一半沒有熱水。因為冬天很冷」。本輪是文字對話，沒有現場動作紀錄，因此不把 W9 回顧中的「指著早上 7 點」寫成已觀察的動作。</p>
+      <p>設計師：我原文寫「我會照一個人的反應，決定 AI 該看什麼、什麼時候開口」。證據是第二輪第 7 步，同學說「不會往加熱設備出問題的地方想」，我把第 2 格從判讀集熱板照片改成看上次加熱時間和熱水用量。後續 W9 原始分鏡能對到這項修改。</p>
+      <p>工匠：我原文寫「我能把一個還不存在的 AI 做成別人讀得懂、能回應的樣子」。W9 回顧記錄第一輪把太陽能熱水器 AI 寫成主管報告和文字原型，在既有 App 加上集熱板表面狀態，請小安做情境測試。目前有 W7 主管報告，但尚缺第一輪設計開發報告與原型原檔；畫面明列「依 W9 回顧」，不能說已檢查原型本身。</p>
+      <p>底部四格依 W9 分鏡精簡重排。第 4 格保留原圖「知道要等多久，先去做別的事」的意思。這仍是上一版：第 3 格說明原因後詢問是否加熱。最後顯示四格，銜接下一頁要改的地方。</p>
+      <p>角色敘述與第一輪回顧來源：W9 研究員手冊最後一頁「三輪回頭看」。第三輪證據另見第 3 步。https://docs.google.com/document/d/12Tx9Re65A_kU--srQMkp_aidK8xXzLMLlHVfSHbEIiw</p>
+      <p>第二輪證據：W8 研究員手冊第 7 步。https://docs.google.com/document/d/1sVsrQwYsBtwgnY4-ogk-8C9wRGZx91WZgt3Y4tUbSuU</p>
+      <p>第一輪可核對的主管報告：https://docs.google.com/document/d/1ehM5X1U6Qi4Oe6YFo86lF2hOdSExqo67kGOgJ7Qd9z4</p>
+    </aside>
+  </section>
+  <section class="pg revision revision-flow" aria-label="第 7 頁 回頭修改" data-auto-animate data-auto-animate-id="water-storyboard">
+    <div class="hd">
+      <div class="tag">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+    <div class="main">
+      <div class="revision-content">
+        <h1 class="t">我把第 <span class="mark">3</span> 格改成提前加熱</h1>
+        <div class="decision-grid">
+          <div>
+            <p class="lbl">我改成</p>
+            <p class="decision-text">熱水不夠、又接近洗澡時間時，<br>先自動加熱，事後再通知。<br>早上時間猜不準，仍先問一句。</p>
+          </div>
+          <div>
+            <p class="lbl">讓我修改的家人原話（節錄）</p>
+            <p class="reason-quote">「我希望可以不用<br>經過問我這步驟」</p>
+          </div>
+        </div>
+        <div class="next-step fragment" data-fragment-index="0">
+          <p class="lbl">我的下一步（待驗證）</p>
+          <p class="step-text">我要驗證 AI 能否準確掌握待洗澡人數、已用熱水量，<br>並在每位家人洗澡前把熱水準備好。</p>
+        </div>
+      </div>
+      <div class="revision-storyboard" data-id="water-storyboard">
+        <p class="note">下一版四格分鏡（待驗證）</p>
+        <div class="board row4">
+          <div class="panel" data-id="water-panel-1">
+            <span class="pn" data-id="water-number-1">1</span>
+            <p class="pl" data-id="water-text-1">晚上要洗澡<br>水卻不夠熱</p>
+          </div>
+          <div class="panel" data-id="water-panel-2">
+            <span class="pn" data-id="water-number-2">2</span>
+            <p class="pl" data-id="water-text-2">查看加熱時間<br>與熱水用量</p>
+          </div>
+          <div class="panel changed" data-id="water-panel-3">
+            <span class="pn" data-id="water-number-3">3</span>
+            <p class="pl" data-id="water-text-3">洗澡前先加熱<br>不確定才詢問</p>
+          </div>
+          <div class="panel" data-id="water-panel-4">
+            <span class="pn" data-id="water-number-4">4</span>
+            <p class="pl" data-id="water-text-4">知道等待時間<br>先去做別的事</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>回頭修改　我改第 3 格</span><span>下一步：驗證能否做到</span></div>
+    <aside class="notes">
+      <p>我把第 3 格從說明原因、詢問是否加熱，改成熱水不夠、又接近平常洗澡時間時先自動加熱，事後通知。早上時間猜不準時，仍先問一句。這是 W9 第 7 步經過反駁後留下的決定，現在呈現成下一版分鏡，尚未再次測試。</p>
+      <p>讓我改的家人原話：「我希望可以不用經過問我這步驟，我想洗澡前他知道沒熱水了就該幫我加熱」。畫面節錄前半句，未改字。另一句「沒跑的話那就沒必要加熱浪費電」提醒我，不能把所有時段都直接自動加熱，所以我保留時間猜不準時先問的條件。</p>
+      <p>第 1、2、4 格沿用上一版；第 3 格在翻頁時改成新內容。第 1 格是這個情境要解決的熱水不足，第 4 格保留使用者可以先做別的事的反應。這張分鏡沒有證明系統已能偵測人數、熱水剩量或準確預測需求。</p>
+      <p>我的下一步依本次本人回答整理：「他能不能精準知道家中有多少人要洗澡 ，用掉過多少熱水 是不是所有人在洗澡前水就加熱好了」。意思是驗證 AI 能否知道待洗澡人數、已用熱水量，並在每位家人洗澡前準備好熱水。這是 2026-11-30 本次對話的目前想法，並非當天上台的逐字紀錄。尚未討論驗證方法、對象與判定標準，因此不替我補寫測試計畫。</p>
+      <p>修改及原話來源：W9 研究員手冊第 4、7 步。https://docs.google.com/document/d/12Tx9Re65A_kU--srQMkp_aidK8xXzLMLlHVfSHbEIiw</p>
+      <p>下一步來源：本次對話，已存入材料/上台被問的兩題.md 第二題，並在本人核對通過的我的開發流程表.md 中列出。</p>
+    </aside>
+  </section>
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
